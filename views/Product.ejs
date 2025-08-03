@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 min-h-screen font-sans">
+    <div class="container mx-auto px-4 py-10">
+        <!-- Header -->
+        <div class="text-center mb-10 flex justify-between item-center">
+            <div class="text-start">
+                <h1 class="text-3xl font-bold text-indigo-700">Product Management Dashboard</h1>
+                <p class="text-gray-600 mt-2">Manage your inventory efficiently</p>
+            </div>
+            <div class="flex justify-end items-center">
+                <button class="border-2 border-black py-2.5 px-4 my-5 rounded-full text-lg font-semibold " id="back">
+                    <i class="fa-solid fa-arrow-left-long"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Form -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-12">
+            <div class="mb-6 border-b pb-4">
+                <h2 class="text-2xl font-semibold text-indigo-600">Create New Product</h2>
+                <p class="text-sm text-gray-500">Fill in the details below to add a product</p>
+            </div>
+
+            <form id="form-container" class="space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Product Name</label>
+                        <input id="name" type="text" name="name" placeholder="Enter product name"
+                            class="mt-1 block w-full border rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Image URL</label>
+                        <input id="img" type="url" name="img" placeholder="Enter image URL"
+                            class="mt-1 block w-full border rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Brand</label>
+                        <input id="brand" type="text" name="brand" placeholder="Enter brand name"
+                            class="mt-1 block w-full border rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Category</label>
+                        <select id="category" name="category"
+                            class="mt-1 block w-full border rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">Select a category</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Sub-Category</label>
+                        <select id="subCate" name="subCate"
+                            class="mt-1 block w-full border rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="">Select a sub-category</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">MRP Price</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2.5 text-gray-500">₹</span>
+                            <input id="MRP" type="number" name="MRP" placeholder="Enter MRP"
+                                class="pl-7 w-full border rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Selling Price</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2.5 text-gray-500">₹</span>
+                            <input id="SellP" type="number" name="SellPrice" placeholder="Enter selling price"
+                                class="pl-7 w-full border rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Status</label>
+                        <input id="status" type="text" name="status" placeholder="Available / Out of Stock"
+                            class="mt-1 block w-full border rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Description</label>
+                        <input id="desc" type="text" name="description" placeholder="Enter product description"
+                            class="mt-1 block w-full border rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700">Warranty Info</label>
+                        <input id="warrentyInfo" type="text" name="warrentyInfo" placeholder="Enter warranty info"
+                            class="mt-1 block w-full border rounded-md shadow-sm py-2 px-3 focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button id="btn" type="submit"
+                        class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-6 rounded-md shadow transition duration-300">
+                        <i class="fas fa-plus-circle mr-2"></i> Create
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="parent" class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Product Cards Loaded Here -->
+        </div>
+    </div>
+</body>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    //back button
+    document.getElementById('back').addEventListener('click', () => {
+        window.location.href = "/"
+    })
+
+    //get form and create product
+    const Add = (product) => {
+        fetch('/product/create', {
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(product)
+        })
+            .then(() => {
+                getData();
+                // Reset form after submission
+                document.getElementById("form-container").reset();
+            })
+            .catch((err) => {
+                console.log(err);
+            })
+    }
+    // create a data Array
+    document.getElementById("form-container").addEventListener("submit", (e) => {
+        e.preventDefault();
+        let product = {
+            name: document.getElementById("name").value,
+            img:document.getElementById("img").value,
+            brand: document.getElementById("brand").value,
+            category: document.getElementById("category").value,
+            subCate: document.getElementById("subCate").value,
+            MRP: document.getElementById("MRP").value,
+            SellPrice: document.getElementById("SellP").value,
+            Status: document.getElementById("status").value,
+            description: document.getElementById("desc").value,
+            warrantyInfo: document.getElementById("warrentyInfo").value
+        }
+
+        let btn = document.getElementById("btn")
+
+        if (btn.innerText === "Create") {
+            Add(product)
+        }
+        else {
+            let id = btn.getAttribute("btnid")
+            // console.log(id)
+            Update(id, product)
+            btn.innerHTML = `<i class="fas fa-plus-circle mr-2"></i>Create`
+            btn.removeAttribute("btnid")
+        }
+        document.getElementById("form-container").reset();
+    })
+
+    // Edit Data
+    let editData = (product) => {
+        // console.log(product._id)
+        let name = document.getElementById("name").value = product.name
+        let img = document.getElementById('img').value = product.img
+        let brand = document.getElementById("brand").value = product.brand
+        let category = document.getElementById("category").value = product.category
+        let subCate = document.getElementById("subCate").value = product.subCate
+        let MRP = document.getElementById("MRP").value = product.MRP
+        let SellPrice = document.getElementById("SellP").value = product.SellPrice
+        let Status = document.getElementById("status").value = product.Status
+        let description = document.getElementById("desc").value = product.description
+        let warrantyInfo = document.getElementById("warrentyInfo").value = product.warrantyInfo
+
+        let btn = document.getElementById("btn")
+        btn.innerText = "Update"
+
+        btn.setAttribute("btnid", product._id)
+    }
+
+    //Update Data path give 
+    let Update = (id, product) => {
+        // console.log(id, product)
+        fetch(`/product/update/${id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(product)
+        })
+            .then(() => {
+                getData()
+            })
+            .catch((err) => {
+                console.log(err)
+            })
+    }
+
+    let dltData = (id) => {
+        // console.log(id)
+        fetch(`/product/delete/${id}`, {
+            method: 'DELETE',
+        })
+            .then(() => {
+                getData()
+            })
+            .catch((err) => {
+                console.log(err)
+            })
+    }
+
+    //show Data 
+    let showData = (products) => {
+        const parent = document.getElementById("parent");
+        parent.innerHTML = ''; // Clear existing content
+
+        if (!Array.isArray(products)) {
+            console.error('Expected an array but got', typeof products);
+            return;
+        }
+
+        if (products.length === 0) {
+            parent.innerHTML = '<p class="text-gray-500 col-span-3 text-center py-8">No products found. Create your first product!</p>';
+            return;
+        }
+
+        products.forEach((product) => {
+            const discount = Math.round(((product.MRP - product.SellPrice) / product.MRP) * 100);
+
+            const card = document.createElement("div");
+            card.className = "bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300";
+
+            card.innerHTML =
+                `  
+                    <div class="relative">
+                        <!-- img -->
+                        <div class="h-48 bg-gray-200 flex items-center justify-center py-3">
+                            <!-- <i class="fas fa-box-open text-4xl text-gray-400"></i> -->
+                            <img src=${product.img} class="h-full rounded-2xl flex justify-center items-center" >
+                        </div>
+                        <!-- Discout bedge -->
+                        ${discount > 0 ? `
+                            <span class="absolute top-2 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                                ${discount}% OFF    
+                            </span>    
+                        ` : ''}
+                    </div>
+
+                    <div class="p-4 w-full">
+                        <!-- product Status -->
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-1">${product.name}</h3>
+                                <p class="text-sm text-gray-500 mb-2">${product.brand}</p>
+                            </div>
+                            <div>
+                                <span 
+                                class="px-2 py01 text-xs font-semibold rounded
+                                ${product.Status === 'Available' ? 'bg-green-100 text-green-800' :
+                    product.Status === 'Out of Stock' ? 'bg-red-100 text-red-800' :
+                        'bg-yellow-100 text-yellow-800'} 
+                                "> ${product.Status} </span>
+                            </div>
+                        </div>
+
+                        <!-- MRP or Sell Price -->
+                        <div class="mt-2 flex items-center">
+                            <span class="text-lg font-bold text-gray-900">₹${product.SellPrice.toFixed(2)}</span>
+                                ${product.MRP > product.SellPrice ?
+                    `<span class="ml-2 text-sm text-gray-500 line-through">₹${product.MRP.toFixed(2)}</span>` : ''}
+                        </div>
+
+                        <div class="mt-3 flex item-center text-sm text-gray-600">
+                            <i class="fas fa-tag mr-1"></i>
+                            <span>${product.category?.name || 'N/A'}</span>
+                            ${product.subCate.name ?
+                    `
+                                    <span class="mx-1">•</span>
+                                    <span>${product.subCate.name}</span>
+                                ` : ''
+                }
+                        </div>
+
+                        <!-- description -->
+                        <p class="mt-2 text-sm text-gray-600 line-clamp-2">${product.description || 'No description available'}</p>
+                    </div>
+                `;
+
+            //warrenty Info
+            let Info = document.createElement("div")
+            Info.className = "m-3 px-1 py-2 border-t border-gray-500 flex justify-between items-center"
+
+            let btns = document.createElement("div")
+            btns.className = "flex justify-evenly items-center w-20"
+
+            let WarrInfo = document.createElement("p")
+            WarrInfo.innerHTML = `<i class="fas fa-shield-alt mr-1"></i>${product.warrantyInfo || 'No Warrenty Info'}`
+            WarrInfo.className = "text-xs text-gray-500"
+
+            let edtbtn = document.createElement("button")
+            edtbtn.innerHTML = `<i class="fas fa-edit"></i>`
+            edtbtn.className = "text-indigo-600 hover:text-indigo-800"
+            edtbtn.addEventListener("click", () => {
+                editData(product)
+            })
+
+            let dltbtn = document.createElement("button")
+            dltbtn.innerHTML = `<i class="fas fa-trash-alt"></i>`
+            dltbtn.className = "text-red-600 hover:text-red-800"
+            dltbtn.addEventListener("click", () => {
+                dltData(product._id)
+            })
+
+            btns.append(edtbtn, dltbtn)
+            Info.append(WarrInfo, btns)
+            card.append(Info)
+            parent.appendChild(card);
+        });
+    }
+
+    //get Data 
+    const getData = async () => {
+        try {
+            let req = await fetch('/product/get');
+            let res = await req.json();
+            showData(res);
+        } catch (err) {
+            console.error("Error fetching products:", err);
+            const parent = document.getElementById("parent");
+            parent.innerHTML = '<p class="text-red-500 col-span-3 text-center py-8">Error loading products. Please try again.</p>';
+        }
+    }
+
+    //show cataegory
+    const loadCategories = async () => {
+        try {
+            let req = await fetch('/product/getCate')
+            let category = await req.json()
+            console.log(category)
+
+            if (!Array.isArray(category)) {
+                console.log("Array need but We got:", typeof category);
+            }
+
+            let selectCategory = document.getElementById("category")
+            category.forEach((item) => {
+                const option = document.createElement("option")
+                option.value = item._id
+                option.textContent = item.name
+
+                selectCategory.append(option)
+            })
+
+            // Enable category select after loading
+            selectCategory.disabled = false;
+
+            // Add event listener to change value load subcategories
+            selectCategory.addEventListener("change", async (e) => {
+                let selectCatID = e.target.value
+                await LoadSubCate(selectCatID);
+            })
+        }
+        catch (err) {
+            console.error("Error fetching categories", err)
+        }
+    }
+
+    // Subcategory load function
+    const LoadSubCate = async (CateID) => {
+        console.log(CateID)
+        try {
+            let subcate = document.getElementById("subCate")
+            subcate.innerHTML = '<option value="">Select a sub-category</option>'
+            subcate.disabled = true
+
+            if (!CateID) return false;
+
+            let req = await fetch(`/product/getsubCate/${CateID}`);
+            let subcategory = await req.json();
+
+            if (subcategory.subcategoryID && subcategory.subcategoryID.length > 0) {
+                subcategory.subcategoryID.forEach((item) => {
+                    const option = document.createElement("option")
+                    option.value = item._id
+                    option.textContent = item.name
+                    subcate.appendChild(option)
+                })
+                subcate.disabled = false
+            }
+        }
+        catch (err) {
+            console.error("Error fetching subcategories", err)
+        }
+    }
+    // Initial call when page loads
+    loadCategories()
+    getData()
+</script>
+
+</html>
